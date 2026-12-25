@@ -1,0 +1,15 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "RankInPublic Agent Submission",
+  "name_for_model": "rankinpublic_submit",
+  "description_for_human": "Submit SaaS and web products to RankInPublic (DR 55) programmatically with no account or API key.",
+  "description_for_model": "Submit a SaaS or web product to RankInPublic (DR 55) with no account or API key required. Supports three modes: (1) mode='nofollow' for an instant listing with a nofollow backlink, (2) mode='dofollow' for a free permanent DR 55 dofollow backlink by EITHER placing the RankInPublic badge on the product's homepage OR posting a public social media mention (Reddit, X, YouTube, TikTok, Instagram, or LinkedIn) containing rankinpublic.xyz and the product's domain, or (3) mode='paid' with optional email to receive a $39 checkoutUrl for an instant DR 55 dofollow backlink with no badge or social post required.",
+  "auth": { "type": "none" },
+  "api": {
+    "type": "openapi",
+    "url": "https://agents.rankinpublic.xyz/openapi.json"
+  },
+  "logo_url": "https://rankinpublic.xyz/logo.png",
+  "contact_email": "antonio@rankinpublic.xyz",
+  "legal_info_url": "https://rankinpublic.xyz/terms"
+}

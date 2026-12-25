@@ -1,0 +1,88 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "RankInPublic Automated Product Submission API",
+    "version": "1.1.0",
+    "description": "Public API for LLMs and autonomous agents to submit SaaS/web products to RankInPublic (DR 55) with no account or API key required. Supports instant nofollow, free permanent DR 55 dofollow (via homepage badge OR social media post), and paid $39 dofollow checkout."
+  },
+  "servers": [
+    { "url": "https://rankinpublic.xyz", "description": "RankInPublic Production API" }
+  ],
+  "paths": {
+    "/api/agent/submit": {
+      "get": {
+        "operationId": "getSubmissionGuide",
+        "summary": "Get self-documenting submission guide and available tags",
+        "responses": {
+          "200": { "description": "JSON guide, schemas, and available tags" }
+        }
+      },
+      "post": {
+        "operationId": "submitProduct",
+        "summary": "Submit a SaaS or web product to RankInPublic",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["url", "name", "shortDescription", "longDescription"],
+                "properties": {
+                  "url": { "type": "string", "format": "uri", "description": "Public http(s) URL of the product website" },
+                  "name": { "type": "string", "minLength": 1, "maxLength": 30 },
+                  "shortDescription": { "type": "string", "minLength": 1, "maxLength": 150 },
+                  "longDescription": { "type": "string", "minLength": 1, "maxLength": 1000 },
+                  "mode": { "type": "string", "enum": ["nofollow", "dofollow", "paid"], "default": "nofollow" },
+                  "socialPostUrl": { "type": "string", "format": "uri", "description": "Public social post URL (Reddit, X, YouTube, TikTok, Instagram, or LinkedIn) mentioning rankinpublic.xyz and the submitted site's domain" },
+                  "email": { "type": "string", "format": "email", "description": "Optional email pre-filled on the checkoutUrl when mode is 'paid'" },
+                  "tags": { "type": "array", "items": { "type": "string" }, "maxItems": 10 },
+                  "iconUrl": { "type": "string", "format": "uri" },
+                  "screenshotUrl": { "type": "string", "format": "uri" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Product created (and checkoutUrl returned if mode is 'paid')" },
+          "200": { "description": "Checkout URL returned for upgrading an existing nofollow product in 'paid' mode" },
+          "400": { "description": "Validation error" },
+          "409": { "description": "Website already listed" },
+          "429": { "description": "Rate limited" }
+        }
+      }
+    },
+    "/api/agent/verify-badge": {
+      "get": {
+        "operationId": "getVerifyGuide",
+        "summary": "Get badge and social mention verification instructions",
+        "responses": { "200": { "description": "Verification guide JSON" } }
+      },
+      "post": {
+        "operationId": "verifyDoFollow",
+        "summary": "Upgrade an existing listing to a permanent DR 55 dofollow backlink via homepage badge OR social media post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "domain": { "type": "string" },
+                  "url": { "type": "string", "format": "uri" },
+                  "productId": { "type": "string" },
+                  "socialPostUrl": { "type": "string", "format": "uri", "description": "Omit to verify homepage badge; include to verify social post instead" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Verified and upgraded to dofollow" },
+          "404": { "description": "Product not found" },
+          "422": { "description": "Badge or social mention not verified yet" }
+        }
+      }
+    }
+  }
+}

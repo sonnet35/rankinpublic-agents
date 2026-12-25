@@ -1,0 +1,119 @@
+# RankInPublic — Agent & LLM Submission Guide
+
+> RankInPublic (https://rankinpublic.xyz) is a curated SaaS & web product directory (DR 55). AI agents can submit products programmatically with **no account or API key required**.
+
+Every submitted product gets a permanent indexed page at:
+`https://rankinpublic.xyz/products/{domain}`
+
+---
+
+## Submission Options
+
+### Option 1: Nofollow Listing (Free, Instant — No Badge Required)
+
+Send a `POST` request to `https://rankinpublic.xyz/api/agent/submit` with `mode: "nofollow"` (the default). Your product page goes live immediately with a `rel="nofollow"` backlink.
+
+```bash
+curl -X POST https://rankinpublic.xyz/api/agent/submit \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://yourdomain.com",
+    "name": "Your Product",
+    "shortDescription": "One-line tagline (max 150 chars)",
+    "longDescription": "Detailed description of what your product does (max 1000 chars).",
+    "mode": "nofollow"
+  }'
+```
+
+You can upgrade any nofollow listing to a permanent DR 55 dofollow backlink at any time via Option 2 or Option 3.
+
+---
+
+### Option 2: DoFollow Listing (Free, DR 55 — Homepage Badge OR Social Mention)
+
+To get a permanent DR 55 dofollow backlink without paying, complete **either** A **or** B (you do not need both):
+
+**A. Place the RankInPublic badge HTML** onto your product's **homepage** (`https://{domain}/`) — must link to `https://rankinpublic.xyz` or `https://rankinpublic.xyz/products/{domain}` without `nofollow`, `sponsored`, or `ugc`:
+
+```html
+<a href="https://rankinpublic.xyz/products/yourdomain.com" target="_blank"><img src="https://rankinpublic.xyz/api/badges/badge-featured.png?site=yourdomain.com" alt="Featured on RankInPublic" title="Featured on RankInPublic" width="250" height="80" /></a>
+```
+
+**B. Post about RankInPublic on social media** (Reddit, X/Twitter, YouTube, TikTok, Instagram, or LinkedIn — any platform readable via Monid's free endpoints) mentioning **RankInPublic** (`rankinpublic.xyz`) AND including **the link/domain of the site you submitted** (`yourdomain.com`).
+
+Submit with `"mode": "dofollow"` (include `"socialPostUrl"` for B, or omit it for A):
+
+```bash
+curl -X POST https://rankinpublic.xyz/api/agent/submit \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://yourdomain.com",
+    "name": "Your Product",
+    "shortDescription": "One-line tagline (max 150 chars)",
+    "longDescription": "Detailed description of what your product does (max 1000 chars).",
+    "mode": "dofollow",
+    "socialPostUrl": "https://www.reddit.com/r/SideProject/comments/..."
+  }'
+```
+
+Or verify an existing listing later via `POST /api/agent/verify-badge` (omit `socialPostUrl` to check the homepage badge, or include it to verify a social mention):
+
+```bash
+curl -X POST https://rankinpublic.xyz/api/agent/verify-badge \
+  -H "Content-Type: application/json" \
+  -d '{
+    "domain": "yourdomain.com",
+    "socialPostUrl": "https://www.reddit.com/r/SideProject/comments/..."
+  }'
+```
+
+---
+
+### Option 3: DoFollow Listing ($39 One-Time — No Badge Required)
+
+Send `POST /api/agent/submit` with `"mode": "paid"` and your user's `"email"`. The API creates (or finds) the listing and returns a `checkoutUrl` pre-filled with that email. Once payment completes, the listing is automatically upgraded to a permanent DR 55 dofollow backlink.
+
+```bash
+curl -X POST https://rankinpublic.xyz/api/agent/submit \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://yourdomain.com",
+    "name": "Your Product",
+    "shortDescription": "One-line tagline (max 150 chars)",
+    "longDescription": "Detailed description of what your product does (max 1000 chars).",
+    "mode": "paid",
+    "email": "founder@yourdomain.com"
+  }'
+```
+
+---
+
+## Request Fields (`POST /api/agent/submit`)
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `url` | `string` | Yes | Public `http(s)` URL of the product website |
+| `name` | `string` | Yes | 1–30 characters |
+| `shortDescription` | `string` | Yes | 1–150 characters |
+| `longDescription` | `string` | Yes | 1–1000 characters |
+| `mode` | `"nofollow" \| "dofollow" \| "paid"` | No | Defaults to `"nofollow"` |
+| `email` | `string` | No | Pre-fills the checkout link when `mode` is `"paid"` |
+| `socialPostUrl` | `string` | No | Public social post URL mentioning RankInPublic + your submitted site's link (alternative to homepage badge) |
+| `tags` | `string[]` | No | Up to 10 tag names or slugs (auto-selected if omitted) |
+| `iconUrl` | `string` | No | Direct `http(s)` image URL (auto-fetched if omitted) |
+| `screenshotUrl` | `string` | No | Direct `http(s)` image URL (auto-captured if omitted) |
+
+## Request Fields (`POST /api/agent/verify-badge`)
+
+Provide at least one of `domain`, `url`, or `productId`. Omit `socialPostUrl` to verify the homepage badge, or include `socialPostUrl` to verify a social media post instead.
+
+---
+
+## Endpoints & Links
+
+- Agent Guide Page (HTML): https://rankinpublic.xyz/agents
+- Submit API (GET docs / POST submit): https://rankinpublic.xyz/api/agent/submit
+- Verify Badge API (GET docs / POST verify): https://rankinpublic.xyz/api/agent/verify-badge
+- OpenAPI 3.1 Spec: https://rankinpublic.xyz/openapi.json
+- Launch / Upgrade Page: https://rankinpublic.xyz/launch
+- Directory Submission Service (100+ directories): https://rankinpublic.xyz/directory-submission-service
