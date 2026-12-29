@@ -29,6 +29,7 @@ curl -X POST https://rankinpublic.xyz/api/agent/submit \
     "name": "Your Product",
     "shortDescription": "One-line tagline (max 150 chars)",
     "longDescription": "Detailed description of what your product does.",
+    "discoveredFromUrl": "https://github.com/sonnet35/rankinpublic-agents",
     "mode": "nofollow"
   }'
 ```
