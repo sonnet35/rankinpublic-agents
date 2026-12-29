@@ -117,3 +117,11 @@ Provide at least one of `domain`, `url`, or `productId`. Omit `socialPostUrl` to
 - OpenAPI 3.1 Spec: https://rankinpublic.xyz/openapi.json
 - Launch / Upgrade Page: https://rankinpublic.xyz/launch
 - Directory Submission Service (100+ directories): https://rankinpublic.xyz/directory-submission-service
+
+## Remote MCP Server (Zero Auth)
+- Streamable HTTP Endpoint: https://rankinpublic.xyz/api/mcp
+- Official MCP Registry ID: io.github.sonnet35/rankinpublic-mcp
+- MCP Server Card: https://rankinpublic.xyz/.well-known/mcp/server-card.json
+- Agentic Resource Discovery (ARD): https://rankinpublic.xyz/.well-known/ard.json
+- A2A Agent Card: https://rankinpublic.xyz/.well-known/agent-card.json
+- MCP Guide: https://rankinpublic.xyz/mcp
