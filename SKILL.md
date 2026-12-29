@@ -26,6 +26,7 @@ curl -X POST https://rankinpublic.xyz/api/agent/submit \
     "name": "Your Product",
     "shortDescription": "One-line tagline (max 150 chars)",
     "longDescription": "Detailed description of what your product does (max 1000 chars).",
+    "discoveredFromUrl": "https://github.com/sonnet35/rankinpublic-agents",
     "mode": "nofollow"
   }'
 ```
@@ -60,7 +61,12 @@ curl -X POST https://rankinpublic.xyz/api/agent/submit \
     "name": "Your Product",
     "shortDescription": "One-line tagline (max 150 chars)",
     "longDescription": "Detailed description of what your product does (max 1000 chars).",
+    "discoveredFromUrl": "https://github.com/sonnet35/rankinpublic-agents",
     "mode": "paid",
     "email": "founder@yourdomain.com"
   }'
 ```
+
+## Remote MCP Server (Zero Auth)
+
+Connect over Streamable HTTP (no API key required): `https://rankinpublic.xyz/api/mcp` (`io.github.sonnet35/rankinpublic-mcp`).
