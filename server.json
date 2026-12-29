@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sonnet35/rankinpublic-mcp",
+  "title": "RankInPublic",
+  "description": "Zero-auth remote MCP server to submit SaaS, AI tools, and indie products to RankInPublic (DR 55) and verify dofollow backlinks.",
+  "version": "1.0.0",
+  "websiteUrl": "https://rankinpublic.xyz",
+  "repository": {
+    "url": "https://github.com/sonnet35/rankinpublic-agents",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://rankinpublic.xyz/api/mcp"
+    }
+  ]
+}
