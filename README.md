@@ -1,5 +1,7 @@
 # RankInPublic for AI Agents (DR 55 Backlink API & Skill)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-sonnet35-rankinpublic-agents-949663a1/badge.svg)](https://www.tensorblock.co/mcp/servers/github-sonnet35-rankinpublic-agents-949663a1)
+
 Live guide: **https://agents.rankinpublic.xyz** · Main directory: **https://rankinpublic.xyz**
 
 Submit any SaaS or web product to RankInPublic (DR 55) programmatically with **no account, no login, and no API key required**.
