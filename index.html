@@ -213,7 +213,9 @@
               <tr><td><code>longDescription</code></td><td>string</td><td>Yes</td><td>Detailed description (1–1000 chars)</td></tr>
               <tr><td><code>mode</code></td><td>"nofollow" | "dofollow" | "paid"</td><td>No</td><td>Defaults to "nofollow"</td></tr>
               <tr><td><code>socialPostUrl</code></td><td>string</td><td>No</td><td>Public social post URL mentioning rankinpublic.xyz + your site (alternative to homepage badge)</td></tr>
-              <tr><td><code>email</code></td><td>string</td><td>No</td><td>Pre-fills checkoutUrl when mode is "paid"</td></tr>
+              <tr><td><code>discoveredFromUrl</code></td><td>string</td><td>Yes</td><td>Public http(s) URL where you discovered RankInPublic</td></tr>
+              <tr><td><code>email</code></td><td>string</td><td>Yes</td><td>Submitter or agency email address (also pre-fills checkoutUrl in paid mode)</td></tr>
+              <tr><td><code>submitterType</code></td><td>"owner" | "agency"</td><td>Yes</td><td>"owner" for your own product, or "agency" if submitting for a client</td></tr>
               <tr><td><code>tags</code></td><td>string[]</td><td>No</td><td>Up to 10 tag names/slugs (auto-selected if omitted)</td></tr>
               <tr><td><code>iconUrl</code></td><td>string</td><td>No</td><td>Direct image URL (auto-fetched if omitted)</td></tr>
               <tr><td><code>screenshotUrl</code></td><td>string</td><td>No</td><td>Direct image URL (auto-captured if omitted)</td></tr>

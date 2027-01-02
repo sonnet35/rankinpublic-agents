@@ -9,6 +9,13 @@ Every submitted product gets a permanent indexed page at:
 
 ## Submission Options
 
+> **Required for all submissions:** Every `POST /api/agent/submit` request (whether `nofollow`, `dofollow`, or `paid`) **must** include:
+> - `discoveredFromUrl` — the public `http(s)` URL of the page, post, directory, or source where you discovered RankInPublic
+> - `email` — the email address of the person or agency performing the submission (if submitting for another company/client, provide the agency/submitter's own email, **not** the client company's email; if submitting your own product, provide your own email)
+> - `submitterType` — `"owner"` if submitting your own product, or `"agency"` if submitting someone else's product (client, agency, or submission service)
+>
+> Requests missing any of these fields are rejected with `400`.
+
 ### Option 1: Nofollow Listing (Free, Instant — No Badge Required)
 
 Send a `POST` request to `https://rankinpublic.xyz/api/agent/submit` with `mode: "nofollow"` (the default). Your product page goes live immediately with a `rel="nofollow"` backlink.
@@ -21,6 +28,9 @@ curl -X POST https://rankinpublic.xyz/api/agent/submit \
     "name": "Your Product",
     "shortDescription": "One-line tagline (max 150 chars)",
     "longDescription": "Detailed description of what your product does (max 1000 chars).",
+    "discoveredFromUrl": "https://example.com/where-you-discovered-rankinpublic",
+    "email": "you@yourdomain.com",
+    "submitterType": "owner",
     "mode": "nofollow"
   }'
 ```
@@ -51,6 +61,9 @@ curl -X POST https://rankinpublic.xyz/api/agent/submit \
     "name": "Your Product",
     "shortDescription": "One-line tagline (max 150 chars)",
     "longDescription": "Detailed description of what your product does (max 1000 chars).",
+    "discoveredFromUrl": "https://example.com/where-you-discovered-rankinpublic",
+    "email": "you@yourdomain.com",
+    "submitterType": "owner",
     "mode": "dofollow",
     "socialPostUrl": "https://www.reddit.com/r/SideProject/comments/..."
   }'
@@ -81,8 +94,10 @@ curl -X POST https://rankinpublic.xyz/api/agent/submit \
     "name": "Your Product",
     "shortDescription": "One-line tagline (max 150 chars)",
     "longDescription": "Detailed description of what your product does (max 1000 chars).",
-    "mode": "paid",
-    "email": "founder@yourdomain.com"
+    "discoveredFromUrl": "https://example.com/where-you-discovered-rankinpublic",
+    "email": "founder@yourdomain.com",
+    "submitterType": "owner",
+    "mode": "paid"
   }'
 ```
 
@@ -96,8 +111,10 @@ curl -X POST https://rankinpublic.xyz/api/agent/submit \
 | `name` | `string` | Yes | 1–30 characters |
 | `shortDescription` | `string` | Yes | 1–150 characters |
 | `longDescription` | `string` | Yes | 1–1000 characters |
+| `discoveredFromUrl` | `string` | Yes | Public `http(s)` URL of the page, post, directory, or source where you discovered RankInPublic (required for all backlink modes) |
+| `email` | `string` | Yes | Email of the person or agency submitting — if submitting for another company/client, use the agency/submitter's own email (not the client company's); if submitting your own product, use your own email |
+| `submitterType` | `"owner" \| "agency"` | Yes | `"owner"` if submitting your own product, or `"agency"` if submitting someone else's product (client, agency, or submission service) |
 | `mode` | `"nofollow" \| "dofollow" \| "paid"` | No | Defaults to `"nofollow"` |
-| `email` | `string` | No | Pre-fills the checkout link when `mode` is `"paid"` |
 | `socialPostUrl` | `string` | No | Public social post URL mentioning RankInPublic + your submitted site's link (alternative to homepage badge) |
 | `tags` | `string[]` | No | Up to 10 tag names or slugs (auto-selected if omitted) |
 | `iconUrl` | `string` | No | Direct `http(s)` image URL (auto-fetched if omitted) |
@@ -111,17 +128,13 @@ Provide at least one of `domain`, `url`, or `productId`. Omit `socialPostUrl` to
 
 ## Endpoints & Links
 
+- Remote MCP Server (Streamable HTTP, no auth): https://rankinpublic.xyz/api/mcp
+- MCP Server Card: https://rankinpublic.xyz/.well-known/mcp.json
+- Agents Manifest: https://rankinpublic.xyz/.well-known/agents.json
 - Agent Guide Page (HTML): https://rankinpublic.xyz/agents
 - Submit API (GET docs / POST submit): https://rankinpublic.xyz/api/agent/submit
 - Verify Badge API (GET docs / POST verify): https://rankinpublic.xyz/api/agent/verify-badge
 - OpenAPI 3.1 Spec: https://rankinpublic.xyz/openapi.json
+- Agent Skill Repo: https://github.com/sonnet35/rankinpublic-agents
 - Launch / Upgrade Page: https://rankinpublic.xyz/launch
 - Directory Submission Service (100+ directories): https://rankinpublic.xyz/directory-submission-service
-
-## Remote MCP Server (Zero Auth)
-- Streamable HTTP Endpoint: https://rankinpublic.xyz/api/mcp
-- Official MCP Registry ID: io.github.sonnet35/rankinpublic-mcp
-- MCP Server Card: https://rankinpublic.xyz/.well-known/mcp/server-card.json
-- Agentic Resource Discovery (ARD): https://rankinpublic.xyz/.well-known/ard.json
-- A2A Agent Card: https://rankinpublic.xyz/.well-known/agent-card.json
-- MCP Guide: https://rankinpublic.xyz/mcp

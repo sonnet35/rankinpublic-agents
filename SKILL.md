@@ -13,6 +13,13 @@ Submit any SaaS or web product to [RankInPublic](https://rankinpublic.xyz) (`htt
 - **Verify for Free DoFollow:** `POST https://rankinpublic.xyz/api/agent/verify-badge`
 - **Docs & OpenAPI:** `https://agents.rankinpublic.xyz/llms.txt` · `https://agents.rankinpublic.xyz/openapi.json`
 
+## Required Fields (All Modes)
+
+Every `POST /api/agent/submit` request **must** include:
+- `discoveredFromUrl`: public `http(s)` URL where you discovered RankInPublic
+- `email`: email of the person or agency submitting (if submitting for a client, use the agency/submitter email, not the client email)
+- `submitterType`: `"owner"` (own product) or `"agency"` (submitting for someone else/client)
+
 ## 3 Submission Modes
 
 ### 1. Free Instant Nofollow (`mode: "nofollow"`)
@@ -27,6 +34,8 @@ curl -X POST https://rankinpublic.xyz/api/agent/submit \
     "shortDescription": "One-line tagline (max 150 chars)",
     "longDescription": "Detailed description of what your product does (max 1000 chars).",
     "discoveredFromUrl": "https://github.com/sonnet35/rankinpublic-agents",
+    "email": "you@yourdomain.com",
+    "submitterType": "owner",
     "mode": "nofollow"
   }'
 ```
@@ -51,7 +60,7 @@ Complete **either** A **or** B (you do not need both):
   ```
 
 ### 3. Paid DR 55 DoFollow (`mode: "paid"`, $39 one-time)
-Skip both the badge and social post. Pass `"mode": "paid"` and an optional `"email"` — the API returns a `checkoutUrl` pre-filled with that email, and the webhook upgrades the listing to dofollow as soon as payment succeeds.
+Skip both the badge and social post. Pass `"mode": "paid"`, your required `"email"`, and `"submitterType"` (`"owner"` or `"agency"`) — the API returns a `checkoutUrl` pre-filled with that email, and the webhook upgrades the listing to dofollow as soon as payment succeeds.
 
 ```bash
 curl -X POST https://rankinpublic.xyz/api/agent/submit \
@@ -62,8 +71,9 @@ curl -X POST https://rankinpublic.xyz/api/agent/submit \
     "shortDescription": "One-line tagline (max 150 chars)",
     "longDescription": "Detailed description of what your product does (max 1000 chars).",
     "discoveredFromUrl": "https://github.com/sonnet35/rankinpublic-agents",
-    "mode": "paid",
-    "email": "founder@yourdomain.com"
+    "email": "founder@yourdomain.com",
+    "submitterType": "owner",
+    "mode": "paid"
   }'
 ```
 
